@@ -10,7 +10,10 @@ const StarWrapper = (Component, idName) =>
         variants={staggerContainer()}
         initial='hidden'
         whileInView='show'
-        viewport={{ once: true, amount: 0.25 }}
+        // Start as soon as the top of the section is 100px into the screen.
+        // A share of the section ("25% visible") never happens for sections
+        // taller than four screens, such as the work timeline on phones.
+        viewport={{ once: true, amount: "some", margin: "0px 0px -100px 0px" }}
         className={`${styles.padding} max-w-7xl mx-auto relative z-0`}
       >
         <span className='hash-span' id={idName}>

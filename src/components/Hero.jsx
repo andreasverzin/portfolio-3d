@@ -4,11 +4,15 @@ import { ComputersCanvas } from "./canvas";
 
 const Hero = () => {
   return (
-    <section className="relative w-full h-screen mx-auto">
-      <div className={`${styles.paddingX} absolute inset-0 top-[120px] max-w-7xl mx-auto flex flex-row items-start gap-5`}>
-        <div className="flex flex-col justify-center items-center mt-5">
-          <div className="w-5 h-5 rounded-full bg-[#915eff]" />
-          <div className="w-1 sm:h-80 h-40 violet-gradient" />
+    <section className="relative w-full h-screen min-h-[560px] mx-auto flex flex-col">
+      {/* Text first, the 3D scene fills only the space left under it, so the model can never cover the text */}
+      <div className={`${styles.paddingX} relative z-10 pt-[120px] pb-2 w-full max-w-7xl mx-auto flex flex-row items-start gap-5`}>
+        {/* The decorative line runs down over the scene without taking up height */}
+        <div className="relative w-5 mt-5 shrink-0">
+          <div className="absolute top-0 left-0 w-5 flex flex-col items-center">
+            <div className="w-5 h-5 rounded-full bg-[#915eff]" />
+            <div className="w-1 sm:h-80 h-40 violet-gradient" />
+          </div>
         </div>
         <div>
           <h1
@@ -23,9 +27,11 @@ const Hero = () => {
           </p>
         </div>
       </div>
-      <ComputersCanvas />
+      <div className="relative flex-1 min-h-0 w-full">
+        <ComputersCanvas />
+      </div>
 
-      <div className="absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center">
+      <div className="absolute z-10 xs:bottom-10 bottom-32 w-full flex justify-center items-center">
         <a href="#about">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div

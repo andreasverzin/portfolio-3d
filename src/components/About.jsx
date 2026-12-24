@@ -6,7 +6,6 @@ import { fadeIn, textVariant } from "../utils/motion";
 import { CvButton, SocialContainer, SocialIcons } from "./Footer/FooterStyles";
 import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { cv } from "../assets";
-import { education, courses } from "../constants";
 
 const About = () => {
   return (
@@ -42,41 +41,6 @@ const About = () => {
           </SocialIcons>
         </SocialContainer>
       </div>
-
-      <motion.div
-        variants={fadeIn("", "", 0.2, 1)}
-        className="mt-10 grid md:grid-cols-2 gap-10 max-w-4xl"
-      >
-        {[
-          { title: "Education", items: education },
-          { title: "Courses", items: courses },
-        ].map((list) => (
-          <div key={list.title}>
-            <h3 className="text-white text-[20px] font-bold">{list.title}</h3>
-            <ul className="mt-3 space-y-3">
-              {list.items.map((item) => (
-                <li key={item.title}>
-                  {item.link ? (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-white-100 text-[16px] font-medium underline decoration-[#915eff] underline-offset-4 hover:text-white"
-                    >
-                      {item.title}
-                    </a>
-                  ) : (
-                    <p className="text-white-100 text-[16px] font-medium">{item.title}</p>
-                  )}
-                  <p className="text-secondary text-[14px]">
-                    {item.school} · {item.date}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </motion.div>
     </>
   );
 };

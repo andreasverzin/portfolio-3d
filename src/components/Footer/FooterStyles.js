@@ -14,11 +14,15 @@ export const SocialIcons = styled.a`
 `;
 
 export const FooterWrapper = styled.section`
-	width: calc(100vw - 96px);
   max-width: 1150px;
-  padding: 2rem 48px 40px;
-  margin: 1rem auto;
-  box-sizing: content-box;  
+  padding: 2rem 48px 56px;
+  margin: 1rem auto 0;
+  box-sizing: content-box;
+
+  @media screen and (max-width: 639px) {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 `;
 
 export const LinkItem = styled.a`

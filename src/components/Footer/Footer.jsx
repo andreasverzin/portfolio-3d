@@ -1,5 +1,6 @@
 import React from 'react';
-import { AiFillGithub, AiFillLinkedin, AiFillTwitterCircle } from 'react-icons/ai';
+import { AiFillGithub, AiFillLinkedin } from 'react-icons/ai';
+import { FaSquareXTwitter } from 'react-icons/fa6';
 import {
   SocialIcons,
   CompanyContainer,
@@ -37,8 +38,8 @@ const Footer = () => {
           <SocialIcons href="https://www.linkedin.com/in/avfrontender">
             <AiFillLinkedin size="2rem" />
           </SocialIcons>
-          <SocialIcons href="https://twitter.com/brazilforester">
-            <AiFillTwitterCircle size="2rem" />
+          <SocialIcons href="https://x.com/brazilforester" aria-label="X">
+            <FaSquareXTwitter size="2rem" />
           </SocialIcons>
         </SocialContainer>
       </SocialIconsContainer>
