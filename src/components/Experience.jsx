@@ -21,13 +21,17 @@ const ExperienceCard = ({ experience }) => {
       }}
       contentArrowStyle={{ borderRight: "7px solid  #232631" }}
       date={experience.date}
-      iconStyle={{ background: experience.iconBg }}
+      iconStyle={{ background: experience.iconBg ?? "#FFFFFF" }}
       icon={
         <div className="flex justify-center items-center w-full h-full">
           <img
             src={experience.icon}
             alt={experience.company_name}
-            className="w-[60%] h-[60%] object-contain"
+            className={
+              experience.iconFill
+                ? "w-full h-full rounded-full object-cover"
+                : "w-[60%] h-[60%] object-contain"
+            }
           />
         </div>
       }
@@ -39,6 +43,9 @@ const ExperienceCard = ({ experience }) => {
           style={{ margin: 0 }}
         >
           {experience.company_name}
+          {experience.company_description && (
+            <span style={{ fontWeight: 400 }}> · {experience.company_description}</span>
+          )}
         </p>
       </div>
 
@@ -52,6 +59,18 @@ const ExperienceCard = ({ experience }) => {
           </li>
         ))}
       </ul>
+
+      {experience.stack && (
+        <p
+          className="text-secondary tracking-wider"
+          style={{ fontSize: 14, fontWeight: 400 }}
+        >
+          <span className="text-white-100" style={{ fontWeight: 600 }}>
+            Stack:
+          </span>{" "}
+          {experience.stack}
+        </p>
+      )}
     </VerticalTimelineElement>
   );
 };

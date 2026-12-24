@@ -17,11 +17,13 @@ import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
 import threejs from "./tech/threejs.svg";
+import claude from "./tech/claude.svg";
 
 import brightside from "./company/brightside.png";
 import webrise from "./company/webrise.png";
 import amai from "./company/amai.png";
 import videoly from "./company/videoly.png";
+import waTechnology from "./company/wa-technology.jpg";
 
 import indiepub from "./indiepub.png";
 import wilbo from "./wilbo.png";
@@ -47,10 +49,12 @@ export {
   tailwind,
   typescript,
   threejs,
+  claude,
   brightside,
   webrise,
   amai,
   videoly,
+  waTechnology,
   indiepub,
   wilbo,
   catfriendly,

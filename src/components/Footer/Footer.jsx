@@ -28,7 +28,7 @@ const Footer = () => {
       </LinkList>
       <SocialIconsContainer>
         <CompanyContainer>
-          <Slogan>Andrey Verzin 2023</Slogan>
+          <Slogan>Andrey Verzin {new Date().getFullYear()}</Slogan>
         </CompanyContainer>
         <SocialContainer>
           <SocialIcons href="https://github.com/andreasverzin">
