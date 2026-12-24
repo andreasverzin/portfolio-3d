@@ -1,8 +1,10 @@
-import React, { Suspense } from "react";
+import { Suspense, useRef } from "react";
+import { useInView } from "framer-motion";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 
 import CanvasLoader from "../Loader";
+import ResumeOnShow from "./ResumeOnShow";
 
 const Earth = () => {
   const earth = useGLTF("./planet/scene.gltf");
@@ -13,12 +15,16 @@ const Earth = () => {
 };
 
 const EarthCanvas = () => {
+  const ref = useRef(null);
+  // The globe keeps turning: draw it only while it is on screen.
+  const visible = useInView(ref);
+
   return (
     <Canvas
-      shadows
-      frameloop="demand"
+      ref={ref}
+      frameloop={visible ? "demand" : "never"}
+      resize={{ scroll: false }}
       dpr={[1, 2]}
-      gl={{ preserveDrawingBuffer: true }}
       camera={{
         fov: 45,
         near: 0.1,
@@ -26,6 +32,7 @@ const EarthCanvas = () => {
         position: [-4, 3, 6],
       }}
     >
+      <ResumeOnShow visible={visible} />
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls
           autoRotate

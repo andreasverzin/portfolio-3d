@@ -101,7 +101,10 @@ export const LinkTitle = styled.h4`
 	margin-bottom: 16px;	
 `;
 
-export const CvButton = styled.button`
+export const CvButton = styled.a`
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
   outline: 2px solid transparent;
   outline-offset: 2px;
   color: #ffffff;
@@ -115,6 +118,10 @@ export const CvButton = styled.button`
   
   &:hover {      
     background-color: #211A4B;    
+  }
+
+  &:focus-visible {
+    outline-color: #915eff;
   }
 `;
 

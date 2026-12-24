@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import {
   Decal,
@@ -41,8 +41,8 @@ const BallCanvas = ({ icon }) => {
   return (
     <Canvas
       frameloop='demand'
+      resize={{ scroll: false }}
       dpr={[1, 2]}
-      gl={{ preserveDrawingBuffer: true }}
     >
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls enableZoom={false} />

@@ -54,4 +54,6 @@ const Education = () => {
   );
 };
 
-export default SectionWrapper(Education, "education");
+const EducationSection = SectionWrapper(Education, "education");
+
+export default EducationSection;

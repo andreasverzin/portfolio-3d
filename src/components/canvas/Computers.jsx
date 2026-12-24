@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -135,7 +135,7 @@ const Computers = () => {
   );
 
   return (
-    <mesh>
+    <group>
       <hemisphereLight intensity={3} groundColor='black' />
       <primitive
         object={computer.scene}
@@ -143,7 +143,7 @@ const Computers = () => {
         position={position}
         rotation={MODEL_ROTATION}
       />
-    </mesh>
+    </group>
   );
 };
 
@@ -151,10 +151,10 @@ const ComputersCanvas = () => {
   return (
     <Canvas
       frameloop='demand'
-      shadows
+      // Don't track the page scroll: it redrew every canvas while scrolling.
+      resize={{ scroll: false }}
       dpr={[1, 2]}
       camera={{ position: CAMERA_POSITION, fov: CAMERA_FOV }}
-      gl={{ preserveDrawingBuffer: true }}
     >
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls

@@ -25,9 +25,9 @@ import amai from "./company/amai.png";
 import videoly from "./company/videoly.png";
 import waTechnology from "./company/wa-technology.jpg";
 
-import indiepub from "./indiepub.png";
-import wilbo from "./wilbo.png";
-import catfriendly from "./catfriendly.png";
+import indiepub from "./indiepub.webp";
+import wilbo from "./wilbo.webp";
+import catfriendly from "./catfriendly.webp";
 import cv from "./Andrey_Verzin_CV.pdf";
 
 export {

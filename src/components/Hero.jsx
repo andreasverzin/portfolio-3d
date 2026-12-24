@@ -18,7 +18,7 @@ const Hero = () => {
           <h1
             className={`${styles.heroHeadText} text-white`}
           >
-            Hi, I'm <span className="text-[#915eff]">Andrey</span>
+            Hi, I’m <span className="text-[#915eff]">Andrey</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
             Frontend Solutions Architect
@@ -32,7 +32,7 @@ const Hero = () => {
       </div>
 
       <div className="absolute z-10 xs:bottom-10 bottom-32 w-full flex justify-center items-center">
-        <a href="#about">
+        <a href="#about" aria-label="Scroll to the summary">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
             <motion.div
               animate={{

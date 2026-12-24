@@ -1,7 +1,9 @@
 import { useState, useRef, Suspense } from "react";
+import { useInView } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
 import * as random from "maath/random/dist/maath-random.esm";
+import ResumeOnShow from "./ResumeOnShow";
 
 const Stars = (props) => {
   const ref = useRef();
@@ -28,9 +30,18 @@ const Stars = (props) => {
 };
 
 const StarsCanvas = () => {
+  const ref = useRef(null);
+  // The stars move all the time: draw them only while they are on screen.
+  const visible = useInView(ref);
+
   return (
-    <div className="w-full h-auto absolute inset-0 z-[-1]">
-      <Canvas camera={{ position: [0, 0, 1] }}>
+    <div ref={ref} className="w-full h-auto absolute inset-0 z-[-1]">
+      <Canvas
+        camera={{ position: [0, 0, 1] }}
+        frameloop={visible ? "always" : "never"}
+        resize={{ scroll: false }}
+      >
+        <ResumeOnShow visible={visible} />
         <Suspense fallback={null}>
           <Stars />
         </Suspense>

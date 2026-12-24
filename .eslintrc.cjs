@@ -16,5 +16,20 @@ module.exports = {
       'warn',
       { allowConstantExport: true },
     ],
+    // propTypes are deprecated, and React 19 no longer checks them.
+    'react/prop-types': 'off',
   },
+  overrides: [
+    {
+      // Config files run in Node, not the browser.
+      files: ['*.config.js'],
+      env: { node: true },
+    },
+    {
+      // React Three Fiber scenes: their JSX props are Three.js object
+      // properties (intensity, args, castShadow...), not DOM attributes.
+      files: ['src/components/canvas/**/*.jsx'],
+      rules: { 'react/no-unknown-property': 'off' },
+    },
+  ],
 }

@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
@@ -28,15 +27,13 @@ const About = () => {
 
       <div className="mt-4 flex flex-wrap gap-2">
         <SocialContainer>
-          <CvButton
-            onClick={() => window.open(cv, "_blank")}
-          >
+          <CvButton href={cv} download="Andrey_Verzin_CV.pdf">
             Download CV
           </CvButton>
-          <SocialIcons href="https://github.com/andreasverzin">
+          <SocialIcons href="https://github.com/andreasverzin" aria-label="GitHub">
             <AiFillGithub size="2rem" />
           </SocialIcons>
-          <SocialIcons href="https://www.linkedin.com/in/avfrontender">
+          <SocialIcons href="https://www.linkedin.com/in/avfrontender" aria-label="LinkedIn">
             <AiFillLinkedin size="2rem" />
           </SocialIcons>
         </SocialContainer>
@@ -45,4 +42,6 @@ const About = () => {
   );
 };
 
-export default SectionWrapper(About, "about");
+const AboutSection = SectionWrapper(About, "about");
+
+export default AboutSection;

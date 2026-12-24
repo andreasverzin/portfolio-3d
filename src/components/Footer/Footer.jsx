@@ -1,4 +1,3 @@
-import React from 'react';
 import { AiFillGithub, AiFillLinkedin } from 'react-icons/ai';
 import { FaSquareXTwitter } from 'react-icons/fa6';
 import {
@@ -32,10 +31,10 @@ const Footer = () => {
           <Slogan>Andrey Verzin {new Date().getFullYear()}</Slogan>
         </CompanyContainer>
         <SocialContainer>
-          <SocialIcons href="https://github.com/andreasverzin">
+          <SocialIcons href="https://github.com/andreasverzin" aria-label="GitHub">
             <AiFillGithub size="2rem" />
           </SocialIcons>
-          <SocialIcons href="https://www.linkedin.com/in/avfrontender">
+          <SocialIcons href="https://www.linkedin.com/in/avfrontender" aria-label="LinkedIn">
             <AiFillLinkedin size="2rem" />
           </SocialIcons>
           <SocialIcons href="https://x.com/brazilforester" aria-label="X">

@@ -1,4 +1,3 @@
-import React from "react";
 import { BallCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { technologies, skills } from "../constants";
@@ -38,4 +37,6 @@ const Tech = () => {
   );
 };
 
-export default SectionWrapper(Tech, "");
+const TechSection = SectionWrapper(Tech, "tech");
+
+export default TechSection;
