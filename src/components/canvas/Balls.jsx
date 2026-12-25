@@ -10,6 +10,10 @@ import * as THREE from "three";
 const CAMERA_DISTANCE = 5;
 const CAMERA_FOV = 75;
 
+// Share of the remaining turn made on each frame, so a released ball glides to
+// a stop. The same value as the damping of drei's OrbitControls.
+const DAMPING = 0.05;
+
 const Ball = ({ imgUrl }) => {
   const [decal] = useTexture([imgUrl]);
 
@@ -46,7 +50,7 @@ const Ball = ({ imgUrl }) => {
 
 // Each ball has its own scene and camera, drawn into the part of the canvas
 // that lies behind its cell in the grid.
-const Scenes = ({ items, cells, angles, redraw }) => {
+const Scenes = ({ items, cells, angles, pending, redraw }) => {
   const invalidate = useThree((state) => state.invalidate);
   redraw.current = invalidate;
 
@@ -61,6 +65,8 @@ const Scenes = ({ items, cells, angles, redraw }) => {
 
   // A priority above 0 hands the rendering over to this function.
   useFrame(({ gl, size }) => {
+    let gliding = false;
+
     gl.setScissorTest(false);
     gl.clear();
     gl.setScissorTest(true);
@@ -69,7 +75,16 @@ const Scenes = ({ items, cells, angles, redraw }) => {
       const cell = cells.current[i];
       if (!cell) return;
       const { offsetLeft: left, offsetTop: top, offsetWidth: width, offsetHeight: height } = cell;
-      const { theta, phi } = angles.current[i];
+      const angle = angles.current[i];
+      const rest = pending.current[i];
+      if (Math.abs(rest.theta) + Math.abs(rest.phi) > 0.001) {
+        angle.theta += rest.theta * DAMPING;
+        angle.phi = THREE.MathUtils.clamp(angle.phi + rest.phi * DAMPING, 0.01, Math.PI - 0.01);
+        rest.theta *= 1 - DAMPING;
+        rest.phi *= 1 - DAMPING;
+        gliding = true;
+      }
+      const { theta, phi } = angle;
 
       camera.position.setFromSphericalCoords(CAMERA_DISTANCE, phi, theta);
       camera.lookAt(0, 0, 0);
@@ -79,6 +94,9 @@ const Scenes = ({ items, cells, angles, redraw }) => {
       gl.setScissor(left, size.height - top - height, width, height);
       gl.render(scene, camera);
     });
+
+    // Keep drawing until every ball has come to rest.
+    if (gliding) invalidate();
   }, 1);
 
   return items.map((item, i) =>
@@ -95,6 +113,8 @@ const Scenes = ({ items, cells, angles, redraw }) => {
 const BallsCanvas = ({ items }) => {
   const cells = useRef([]);
   const angles = useRef(items.map(() => ({ theta: 0, phi: Math.PI / 2 })));
+  // Turn still to be made by each ball.
+  const pending = useRef(items.map(() => ({ theta: 0, phi: 0 })));
   const redraw = useRef(() => {});
   const drag = useRef(null);
 
@@ -108,19 +128,21 @@ const BallsCanvas = ({ items }) => {
     if (!drag.current) return;
     const { index, x, y } = drag.current;
     const perPixel = (2 * Math.PI) / event.currentTarget.offsetHeight;
-    const angle = angles.current[index];
+    const rest = pending.current[index];
 
-    angle.theta -= (event.clientX - x) * perPixel;
-    angle.phi = THREE.MathUtils.clamp(
-      angle.phi - (event.clientY - y) * perPixel,
-      0.01,
-      Math.PI - 0.01
-    );
+    rest.theta -= (event.clientX - x) * perPixel;
+    rest.phi -= (event.clientY - y) * perPixel;
     drag.current = { index, x: event.clientX, y: event.clientY };
     redraw.current();
   };
 
   const endDrag = () => {
+    drag.current = null;
+  };
+
+  // The browser took the touch over to scroll the page: don't keep turning.
+  const cancelDrag = () => {
+    if (drag.current) pending.current[drag.current.index] = { theta: 0, phi: 0 };
     drag.current = null;
   };
 
@@ -132,7 +154,7 @@ const BallsCanvas = ({ items }) => {
         dpr={[1, 2]}
         style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
       >
-        <Scenes items={items} cells={cells} angles={angles} redraw={redraw} />
+        <Scenes items={items} cells={cells} angles={angles} pending={pending} redraw={redraw} />
       </Canvas>
 
       <div className="flex flex-row flex-wrap justify-center gap-10">
@@ -147,7 +169,7 @@ const BallsCanvas = ({ items }) => {
             onPointerDown={startDrag(i)}
             onPointerMove={moveDrag}
             onPointerUp={endDrag}
-            onPointerCancel={endDrag}
+            onPointerCancel={cancelDrag}
           />
         ))}
       </div>
