@@ -38,7 +38,7 @@ npm run lint      # ESLint; must pass with no warnings
 | Company logos, skill icons | `src/assets/company/`, `src/assets/tech/` |
 | Page title and link-preview tags | `index.html` |
 
-Keep the skill icons at 13 or fewer. Each one is its own WebGL canvas, and browsers allow 16 at once; the other three scenes use the remaining three.
+All the skill icons are drawn in one canvas (`src/components/canvas/Balls.jsx`), so you can add more. Don't give each 3D item its own canvas: Android browsers allow only 8 WebGL canvases per page and blank out the oldest ones. The page uses 4.
 
 ## Deploying
 

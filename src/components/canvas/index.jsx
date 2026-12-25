@@ -13,6 +13,6 @@ const lazyCanvas = (load) => {
 };
 
 export const EarthCanvas = lazyCanvas(() => import("./Earth"));
-export const BallCanvas = lazyCanvas(() => import("./Ball"));
+export const BallsCanvas = lazyCanvas(() => import("./Balls"));
 export const ComputersCanvas = lazyCanvas(() => import("./Computers"));
 export const StarsCanvas = lazyCanvas(() => import("./Stars"));
