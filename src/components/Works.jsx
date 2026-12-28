@@ -43,15 +43,17 @@ const FeaturedCard = ({
       height={800}
       loading="lazy"
       decoding="async"
-      className="w-full h-auto lg:w-[56%] aspect-[3/2] object-cover rounded-2xl self-center"
+      // Square on phones: it zooms in on the middle of the picture, which would
+      // be too small to make out at its full width.
+      className="w-full h-auto lg:w-[56%] aspect-square sm:aspect-[3/2] object-cover rounded-2xl self-center"
     />
 
     <div className="flex-1 flex flex-col justify-center lg:pr-5">
-      <h3 className="text-white font-bold text-[30px]">{name}</h3>
-      <p className="mt-2 text-secondary text-[16px] leading-[26px]">{description}</p>
+      <h3 className="text-white font-bold text-[24px] sm:text-[30px]">{name}</h3>
+      <p className="mt-2 text-secondary text-[14px] sm:text-[16px] sm:leading-[26px]">{description}</p>
 
       {stats && (
-        <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+        <dl className="mt-6 flex flex-wrap gap-x-6 sm:gap-x-8 gap-y-4">
           {stats.map(({ value, label }) => (
             <div key={label} className="flex flex-col-reverse justify-end">
               <dt className="text-secondary text-[14px]">{label}</dt>
@@ -68,7 +70,7 @@ const FeaturedCard = ({
           href={source_code_link}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6"
+          className="mt-6 text-center !w-full !mr-0 sm:!w-fit"
           style={{ backgroundColor: "#915eff" }}
         >
           {link_label ?? "Open project"}
@@ -102,7 +104,8 @@ const ProjectCard = ({
         }}
         className="bg-tertiary p-5 rounded-2xl w-full h-full"
       >
-        <div className="relative w-full h-[230px]">
+        {/* The screenshots' own proportions, so nothing is cut off at any width. */}
+        <div className="relative w-full aspect-[18/13]">
           <img
             src={image}
             alt={`Screenshot of ${name}`}
