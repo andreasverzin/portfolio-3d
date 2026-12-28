@@ -16,6 +16,7 @@ import {
   amai,
   videoly,
   waTechnology,
+  uiKit,
   indiepub,
   wilbo,
   catfriendly,
@@ -251,7 +252,41 @@ const courses = [
   },
 ];
 
+// The project marked "featured" is the large card on top. Mark only one.
 const projects = [
+  {
+    name: "UI Kit",
+    featured: true,
+    description:
+      "A themeable React UI kit for sportsbook and casino products, with light and dark modes. Built with TypeScript, Radix and design tokens and documented in Storybook. I led the frontend.",
+    stats: [
+      { value: "91", label: "components" },
+      { value: "6", label: "themes" },
+      { value: "208", label: "unit tests" },
+    ],
+    tags: [
+      {
+        name: "react",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "typescript",
+        color: "green-text-gradient",
+      },
+      {
+        name: "radix",
+        color: "pink-text-gradient",
+      },
+      {
+        name: "storybook",
+        color: "orange-text-gradient",
+      },
+    ],
+    image: uiKit,
+    source_code_link:
+      "https://ui-kit-orcin.vercel.app/?path=/docs/introduction--docs",
+    link_label: "Open Storybook",
+  },
   {
     name: "Indiepub",
     description:

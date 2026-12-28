@@ -25,6 +25,7 @@ import amai from "./company/amai.png";
 import videoly from "./company/videoly.png";
 import waTechnology from "./company/wa-technology.jpg";
 
+import uiKit from "./uikit.webp";
 import indiepub from "./indiepub.webp";
 import wilbo from "./wilbo.webp";
 import catfriendly from "./catfriendly.webp";
@@ -55,6 +56,7 @@ export {
   amai,
   videoly,
   waTechnology,
+  uiKit,
   indiepub,
   wilbo,
   catfriendly,
